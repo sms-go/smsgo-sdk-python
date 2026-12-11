@@ -516,6 +516,9 @@ class TestTransport(unittest.TestCase):
         self.assertNotIn("Content-type", auth[2])
         self.assertEqual(post[2].get("Content-type"), "application/json")
         self.assertIsNotNone(post[3])
+        # User-Agent próprio em toda chamada, nunca o "Python-urllib" padrão.
+        for _, _, headers, _ in seen:
+            self.assertTrue(headers.get("User-agent", "").startswith("smsgo-python/"))
 
 
 class TestWebhookVerify(unittest.TestCase):

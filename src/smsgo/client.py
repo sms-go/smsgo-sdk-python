@@ -23,6 +23,16 @@ from typing import Any, Callable, Dict, List, Optional, Union
 
 from .errors import FieldError, SMSGoError
 
+try:
+    from importlib.metadata import PackageNotFoundError, version as _pkg_version
+
+    _VERSION = _pkg_version("smsgo")
+except PackageNotFoundError:  # rodando do checkout, sem instalar
+    _VERSION = "dev"
+
+# Sem isso o urllib manda "Python-urllib/x.y", que proxies e WAFs costumam barrar.
+USER_AGENT = f"smsgo-python/{_VERSION}"
+
 DEFAULT_BASE_URL = "https://api.smsgo.com.br"
 # Token tem validade de 48h; renova com folga aos 47h.
 TOKEN_TTL_S = 47 * 60 * 60
@@ -504,7 +514,7 @@ class SMSGo:
     ):
         url = f"{self.base_url}{path}"
         data = None
-        h = dict(headers)
+        h = {"User-Agent": USER_AGENT, **headers}
         if payload is not None:
             data = json.dumps(_strip_none(payload)).encode("utf-8")
             h["Content-Type"] = "application/json"
