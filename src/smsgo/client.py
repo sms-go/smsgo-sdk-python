@@ -146,9 +146,10 @@ class SmsTypeItem:
     #: Valor a enviar em ``sms_type_id``.
     id: int
     name: str
-    #: Preço unitário (R$).
+    #: Legado: referência fixa em reais (BRL), igual em todas as contas. Não é o
+    #: valor cobrado: cada segmento consome 1 crédito, qualquer que seja o tipo.
     price: float
-    #: Preço promocional (R$), se houver.
+    #: Legado: preço promocional de referência em reais (BRL), se houver.
     sale: Optional[float]
 
 
@@ -180,13 +181,17 @@ class WebhookConfig:
 class Plan:
     id: str
     quantity: int
+    #: Preço por crédito, na moeda da conta (BRL ou USD; veja ``currency``).
     price: float
+    #: Preço promocional por crédito, na moeda da conta (BRL ou USD; veja ``currency``); 0 = sem promoção.
     sale: float
-    #: Preço unitário efetivo (R$).
+    #: Preço unitário efetivo, na moeda da conta (BRL ou USD; veja ``currency``).
     unit: float
-    #: Total do pacote (R$).
+    #: Total do pacote, na moeda da conta (BRL ou USD; veja ``currency``).
     total: float
     popular: bool
+    #: Moeda dos valores do pacote (ISO 4217 minúsculo: ``brl`` ou ``usd``).
+    currency: Optional[str] = None
 
 
 @dataclass
@@ -220,10 +225,13 @@ class PurchaseResult:
     #: ``succeeded`` já creditou o saldo; ``processing`` confirma via webhook.
     status: str
     invoice_uuid: str
-    #: Valor cobrado (R$).
+    #: Valor cobrado, na moeda da conta (BRL ou USD; veja ``currency``).
     total: float
     quantity: int
     payment_intent_id: str
+    #: Moeda da cobrança (ISO 4217 minúsculo: ``brl`` ou ``usd``). ``None`` em
+    #: servidores anteriores a esse campo.
+    currency: Optional[str] = None
 
 
 # -------------------------------------------------------------------------- #
@@ -937,6 +945,7 @@ def _to_plan(d: Any) -> Plan:
         unit=d.get("unit"),
         total=d.get("total"),
         popular=d.get("popular"),
+        currency=d.get("currency"),
     )
 
 
@@ -974,6 +983,7 @@ def _to_purchase_result(data: Any) -> PurchaseResult:
         total=d.get("total"),
         quantity=d.get("quantity"),
         payment_intent_id=d.get("paymentIntentId"),
+        currency=d.get("currency"),
     )
 
 

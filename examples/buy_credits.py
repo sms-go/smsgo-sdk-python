@@ -22,7 +22,9 @@ print(f"Usando cartão final {card.number} ({card.flag}).")
 try:
     receipt = smsgo.billing.purchase(quantity=1000, card_id=card.id)
     # 'succeeded' já creditou o saldo; 'processing' confirma via webhook.
-    print(f"Compra {receipt.status}: {receipt.quantity} créditos por R$ {receipt.total:.2f}")
+    # total vem na moeda da conta (BRL ou USD); `currency` é None em servidor antigo.
+    moeda = (receipt.currency or "brl").upper()
+    print(f"Compra {receipt.status}: {receipt.quantity} créditos por {moeda} {receipt.total:.2f}")
     print(f"Fatura: {receipt.invoice_uuid}")
 except SMSGoError as err:
     print(f"Falhou ({err.code}): {err.message}")

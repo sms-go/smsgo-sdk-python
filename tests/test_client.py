@@ -393,6 +393,7 @@ class TestBilling(unittest.TestCase):
                     "unit": 0.1,
                     "total": 100,
                     "popular": True,
+                    "currency": "brl",
                 }
             ]
         }
@@ -402,6 +403,7 @@ class TestBilling(unittest.TestCase):
         self.assertEqual(calls[1][1], "/v1/billing/plans")
         self.assertIsInstance(out[0], Plan)
         self.assertTrue(out[0].popular)
+        self.assertEqual(out[0].currency, "brl")
 
     def test_invoices_query(self):
         c = SMSGo(api_key="k")
@@ -418,6 +420,7 @@ class TestBilling(unittest.TestCase):
             "total": 100,
             "quantity": 1000,
             "paymentIntentId": "pi_1",
+            "currency": "usd",
         }
         fake_raw, _, calls = _auth_then(lambda s: (200, result))
         with patch.object(SMSGo, "_raw", side_effect=fake_raw):
@@ -431,6 +434,7 @@ class TestBilling(unittest.TestCase):
         self.assertIsInstance(out, PurchaseResult)
         self.assertEqual(out.invoice_uuid, "inv-1")
         self.assertEqual(out.payment_intent_id, "pi_1")
+        self.assertEqual(out.currency, "usd")
 
 
 class TestErrors(unittest.TestCase):
