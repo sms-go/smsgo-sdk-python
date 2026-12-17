@@ -37,4 +37,4 @@ cfg = smsgo.set_auto_recharge(
     alert_enabled=True,
     alert_threshold=1000,  # e-mail de alerta quando o saldo <= 1000 créditos
 )
-print(f"Recarga automática ligada: limiar {cfg.threshold:g} créditos.")
+print(f"Recarga automática ligada: limiar {cfg.threshold:,.0f} créditos.")

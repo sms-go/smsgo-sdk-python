@@ -259,13 +259,13 @@ class TestQuery(unittest.TestCase):
 class TestAccount(unittest.TestCase):
     def test_get_balance(self):
         c = SMSGo(api_key="k")
-        body = {"balance": 42.5, "currency": "BRL", "company": {"name": "X", "document": None}}
+        body = {"balance": 1500, "currency": "credits", "company": {"name": "X", "document": None}}
         fake_raw, _, calls = _auth_then(lambda s: (200, body))
         with patch.object(SMSGo, "_raw", side_effect=fake_raw):
             out = c.get_balance()
         self.assertEqual(calls[1][1], "/v1/account/balance")
         self.assertIsInstance(out, Balance)
-        self.assertEqual(out.balance, 42.5)
+        self.assertEqual(out.balance, 1500)
         self.assertEqual(out.company["name"], "X")
 
     def test_get_auto_recharge_mapping(self):
