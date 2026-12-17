@@ -4,6 +4,16 @@ Todas as mudanças relevantes deste pacote são documentadas aqui.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- Python mínimo passa a ser **3.9** (`requires-python = ">=3.9"`). O 3.8 saiu de
+  suporte em out/2024 e não existe mais no runner do CI; quem está no 3.8 continua
+  instalando as versões já publicadas.
+- `Plan.currency` e `PurchaseResult.currency` (opcional): moeda da conta, `brl`
+  ou `usd`.
+
 ## [0.4.1] - 2026-11-26
 
 ### Documentação
