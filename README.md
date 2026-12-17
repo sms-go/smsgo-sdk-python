@@ -21,7 +21,7 @@
 pip install smsgo
 ```
 
-Requer Python **3.8+**.
+Requer Python **3.9+**.
 
 ## Começo rápido
 

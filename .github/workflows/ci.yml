@@ -7,10 +7,11 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # O ubuntu-latest (26.04) não tem o Python 3.9; o 24.04 ainda tem o piso suportado.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
-        python-version: ["3.8", "3.13"]
+        python-version: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
