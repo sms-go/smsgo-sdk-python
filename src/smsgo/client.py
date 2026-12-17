@@ -133,8 +133,9 @@ class SendNumberItem:
 # -------------------------------------------------------------------------- #
 @dataclass
 class Balance:
-    #: Saldo disponível em R$.
+    #: Saldo disponível em créditos (1 crédito = 1 segmento de SMS).
     balance: float
+    #: Unidade do saldo; sempre ``credits``.
     currency: str
     #: ``{"name": ..., "document": ...}``.
     company: Dict[str, Any]
@@ -154,13 +155,13 @@ class SmsTypeItem:
 @dataclass
 class AutoRechargeConfig:
     enabled: bool
-    #: Limiar de recarga (R$).
+    #: Limiar de recarga (em créditos).
     threshold: float
     #: Créditos comprados a cada recarga.
     plan_quantity: int
     card_id: Optional[str]
     alert_enabled: bool
-    #: Limiar de alerta de saldo (R$).
+    #: Limiar de alerta de saldo (em créditos).
     alert_threshold: float
 
 
@@ -397,7 +398,7 @@ class SMSGo:
     # Conta
     # ------------------------------------------------------------------ #
     def get_balance(self) -> Balance:
-        """Saldo monetário (R$) + dados básicos da conta."""
+        """Saldo em créditos (1 crédito = 1 segmento de SMS) + dados básicos da conta."""
         data = self._request("GET", "/v1/account/balance")
         return _to_balance(data)
 
@@ -418,7 +419,8 @@ class SMSGo:
     ) -> AutoRechargeConfig:
         """Atualiza recarga automática + alerta de saldo.
 
-        Para LIGAR a recarga é obrigatório ``card_id`` + ``plan_quantity``.
+        ``threshold`` e ``alert_threshold`` são em créditos. Para LIGAR a recarga
+        é obrigatório ``card_id`` + ``plan_quantity``.
         """
         body = _strip_none(
             {

@@ -98,7 +98,7 @@ print(r.test)  # True
 
 ```python
 balance = smsgo.get_balance()
-print(balance.balance, balance.currency)  # 42.50 'BRL'
+print(balance.balance, balance.currency)  # 1500 'credits' (1 crédito = 1 segmento de SMS)
 print(balance.company["name"])
 
 for t in smsgo.get_sms_types():  # catálogo (id vai em sms_type_id)
@@ -122,11 +122,11 @@ print(receipt.invoice_uuid, receipt.total)
 # Recarga automática + alerta de saldo:
 smsgo.set_auto_recharge(
     enabled=True,
-    threshold=10,          # recarrega quando o saldo <= R$ 10
+    threshold=500,         # recarrega quando o saldo <= 500 créditos
     plan_quantity=1000,    # compra 1000 créditos a cada recarga
     card_id=cards[0].id,   # obrigatório p/ ligar
     alert_enabled=True,
-    alert_threshold=15,    # e-mail quando o saldo <= R$ 15
+    alert_threshold=1000,  # e-mail quando o saldo <= 1000 créditos
 )
 cfg = smsgo.get_auto_recharge()
 ```
