@@ -14,7 +14,7 @@ e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 ### Alterado
 
 - Python mínimo passa a ser **3.9** (`requires-python = ">=3.9"`). O 3.8 saiu de
-  suporte em out/2024 e o runner atual do CI não tem mais; quem está no 3.8
+  suporte em out/2024 e não existe mais nos runners do CI; quem está no 3.8
   continua instalando as versões já publicadas.
 
 ## [0.4.2] - 2026-12-11
