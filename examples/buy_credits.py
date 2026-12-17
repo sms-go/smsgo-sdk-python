@@ -28,13 +28,13 @@ except SMSGoError as err:
     print(f"Falhou ({err.code}): {err.message}")
     raise SystemExit(1)
 
-# Liga a recarga automática: recompra 1000 créditos quando o saldo cair a R$ 10.
+# Liga a recarga automática: recompra 1000 créditos quando o saldo cair a 500 créditos.
 cfg = smsgo.set_auto_recharge(
     enabled=True,
-    threshold=10,
+    threshold=500,
     plan_quantity=1000,
     card_id=card.id,
     alert_enabled=True,
-    alert_threshold=15,  # e-mail de alerta quando o saldo <= R$ 15
+    alert_threshold=1000,  # e-mail de alerta quando o saldo <= 1000 créditos
 )
-print(f"Recarga automática ligada: limiar R$ {cfg.threshold:.2f}.")
+print(f"Recarga automática ligada: limiar {cfg.threshold:g} créditos.")
