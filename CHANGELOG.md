@@ -4,18 +4,30 @@ Todas as mudanças relevantes deste pacote são documentadas aqui.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.6.0] - 2026-12-17
 
 ### Adicionado
 
 - `Plan.currency` e `PurchaseResult.currency` (opcional): moeda da conta, `brl`
-  ou `usd`.
+  ou `usd`. Pacotes e compra são cobrados na moeda da conta, e contas em inglês
+  (en-US) compram em dólar.
 
 ### Alterado
 
 - Python mínimo passa a ser **3.9** (`requires-python = ">=3.9"`). O 3.8 saiu de
   suporte em out/2024 e não existe mais nos runners do CI; quem está no 3.8
   continua instalando as versões já publicadas.
+
+### Documentação
+
+- Saldo, limiar de recarga automática e limiar de alerta são em **créditos** (1 crédito =
+  1 segmento de SMS), não em reais. `SmsTypeItem.price`/`sale` são referência legada em
+  reais, não o valor cobrado.
+
+### Compatibilidade
+
+- Fora o Python mínimo, sem quebra: só campos opcionais novos. A versão pula de 0.4.2
+  para 0.6.0 para ficar alinhada nos quatro SDKs (Node, Python, Go e PHP).
 
 ## [0.4.2] - 2026-12-11
 
