@@ -101,7 +101,7 @@ balance = smsgo.get_balance()
 print(balance.balance, balance.currency)  # 1500 'credits' (1 crédito = 1 segmento de SMS)
 print(balance.company["name"])
 
-for t in smsgo.get_sms_types():  # catálogo (id vai em sms_type_id)
+for t in smsgo.get_sms_types():  # catálogo (id vai em sms_type_id); price é referência legada em BRL
     print(t.id, t.name, t.sale or t.price)
 ```
 
@@ -112,12 +112,12 @@ for t in smsgo.get_sms_types():  # catálogo (id vai em sms_type_id)
 > ⚠️ **Não é idempotente**: cada chamada gera uma cobrança nova. Em timeout, consulte `smsgo.billing.invoices()` antes de repetir — não faça retry cego.
 
 ```python
-plans = smsgo.billing.plans()      # pacotes (tiers)
+plans = smsgo.billing.plans()      # pacotes (tiers); preços na moeda da conta (BRL ou USD; veja `currency`)
 cards = smsgo.billing.cards()      # cartões salvos (4 últimos dígitos)
 
 receipt = smsgo.billing.purchase(quantity=1000, card_id=cards[0].id)
 print(receipt.status)   # 'succeeded' já creditou o saldo | 'processing' confirma via webhook
-print(receipt.invoice_uuid, receipt.total)
+print(receipt.invoice_uuid, receipt.total, receipt.currency)  # total na moeda da conta
 
 # Recarga automática + alerta de saldo:
 smsgo.set_auto_recharge(
