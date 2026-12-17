@@ -6,13 +6,25 @@ e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- `Plan.currency` e `PurchaseResult.currency` (opcional): moeda da conta, `brl`
+  ou `usd`.
+
 ### Alterado
 
 - Python mínimo passa a ser **3.9** (`requires-python = ">=3.9"`). O 3.8 saiu de
-  suporte em out/2024 e não existe mais no runner do CI; quem está no 3.8 continua
-  instalando as versões já publicadas.
-- `Plan.currency` e `PurchaseResult.currency` (opcional): moeda da conta, `brl`
-  ou `usd`.
+  suporte em out/2024 e o runner atual do CI não tem mais; quem está no 3.8
+  continua instalando as versões já publicadas.
+
+## [0.4.2] - 2026-12-11
+
+### Corrigido
+
+- Toda requisição agora envia `User-Agent: smsgo-python/<versão>`. Antes ia o
+  padrão do urllib (`Python-urllib/3.x`), que proteções de borda como o Browser
+  Integrity Check da Cloudflare respondem com 403 (erro 1010) antes de a
+  chamada chegar à API.
 
 ## [0.4.1] - 2026-11-26
 
